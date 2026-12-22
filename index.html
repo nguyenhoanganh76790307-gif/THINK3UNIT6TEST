@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test 6</title>
+<meta name="claude:search" content="A 30-minute interactive English grammar test on adjectives, make and do, the passive and sequencing words. Students answer ten exercises, submit, and see a score report with an explanation under each question. Light green theme.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3fcf0;--card:#fff;--ink:#2d4232;--green:#d5f2cc;--deep:#47804f;--line:#ddf0d7;--ok:#2b7a42;--no:#b3362b;--mid:#8a6100;color-scheme:light}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--green);padding:10px 16px}
+header div{max-width:760px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#time{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:auto;padding:20px 16px 60px}
+section,#report,#start{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+h1{font-size:1.5rem;margin:0 0 8px}h2{font-size:1.05rem;margin:0 0 6px;color:var(--deep)}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+input{font:inherit;color:inherit;background:var(--bg);border:0;border-bottom:2px solid var(--deep);padding:4px 8px;max-width:100%}
+input.wide{width:100%;margin-top:6px}
+button{font:inherit;font-weight:600;border:2px solid var(--deep);border-radius:99px;background:var(--card);color:var(--ink);padding:5px 16px;cursor:pointer}
+.on,.main{background:var(--green);color:var(--ink)}.on{box-shadow:inset 0 0 0 2px var(--deep)}
+button:disabled{cursor:default}button:disabled:not(.on){opacity:.55}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.fb{margin-top:8px;padding:8px 12px;border-left:4px solid;background:var(--bg);border-radius:6px}
+.ok{border-color:var(--ok)}.no{border-color:var(--no)}.mid{border-color:var(--mid)}
+.fb b{display:block}.ok b{color:var(--ok)}.no b{color:var(--no)}
+.bar{height:10px;background:var(--bg);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#9ed68f}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div><span id="count">Test 6</span><span id="time">30:00</span></div></header>
+<main>
+<div id="start"><h1>Test 6</h1>
+<p>Think Level 3. Ten exercises, 80 points, 30 minutes. The test is submitted automatically when time runs out.</p>
+<p><input id="name" placeholder="Your name"> <input id="cls" placeholder="Class"></p>
+<button class="main" id="go">Start test</button></div>
+<div id="report" hidden tabindex="-1"></div>
+<form id="test" hidden autocomplete="off"></form>
+</main>
+<script>
+const C=(a,o,k,e,b)=>({t:'c',a,o,k,e,b}), W=(a,re,m,e,b,p)=>({t:'w',a,re,m,e,b,p});
+const D=(a,o,k,e)=>({t:'c',d:1,a,o,k,e});
+const GE=["gradable","extreme"], L2=["nice","happy","huge","tiny","amazing"], SQ=["secondly","after that","then","next","finally"];
+const T=(a,re,m,e)=>W(a,re,m,e);
+const eg="Gradable adjectives work with “very”. Extreme adjectives already mean “very” and work with “absolutely”.";
+const U=(a,k)=>Object.assign(D(a,SQ,k,"Use each word once. “Finally” ends the process; the other sequencing words order the middle steps."),{u:1});
+const S=[
+["1. Gradable or extreme adjective?",1,[["tiny",1],["delighted",1],["funny",0],["big",0],["hilarious",1]].map(([a,k])=>C(a,GE,k,eg))],
+["2. Complete the text about a trip",1,[
+D("We hired a very … car from the airport in New York.",L2,0,"“Very” goes with a gradable adjective."),
+D("The USA is an absolutely … country,",L2,2,"“Absolutely” goes with an extreme adjective."),
+D("so we only saw a … part of it.",L2,3,"A tiny part is a very small part."),
+D("But what we did see was absolutely … .",L2,4,"Extreme adjective after “absolutely”."),
+D("I’m really … we went!",L2,1,"“Really happy” shows how you feel.")]],
+["3. Use the correct form of make or do",2,[
+T("I’ll come out after I’ve … the housework.",/^done$/,"done","We “do” housework."),
+T("You don’t understand it because it doesn’t … sense.",/^make$/,"make","The expression is “make sense”."),
+T("He needs to find a way to … money fast.",/^make$/,"make","We “make” money."),
+T("Marco … really well in his exams last year.",/^did$/,"did","“Do well”, in the past simple."),
+T("Will passengers please … their way to the departure lounge.",/^make$/,"make","“Make your way” means go.")]],
+["4. Present passive",2,[
+T("Students at my school … how to play musical instruments. (not teach)",/^are not taught$/,"are not taught","am / is / are + past participle."),
+T("The front door … every night at 11 o’clock. (lock)",/^is locked$/,"is locked","Singular subject: is."),
+T("Our old car … very much anymore. (not use)",/^is not used$/,"isn’t used","Negative: is not + past participle."),
+T("My best photographs … on the wall in the hallway. (display)",/^are displayed$/,"are displayed","Plural subject: are."),
+T("The windows … twice a month. (clean)",/^are cleaned$/,"are cleaned","Plural subject: are.")]],
+["5. Past passive (interview, give, steal, call, take, cancel)",2,[
+T("We … some food for lunch, but it was horrible!",/^were given$/,"were given","was / were + past participle."),
+T("When we arrived in New York, we … to our hotel in a taxi.",/^were taken$/,"were taken","take, took, taken."),
+T("Then mum’s bag … as we waited in the hotel lobby.",/^was stolen$/,"was stolen","steal, stole, stolen."),
+T("The police …",/^were called$/,"were called","“Police” takes a plural verb."),
+T("and mum … by them for two hours.",/^was interviewed$/,"was interviewed","“By them” shows who did it.")]],
+["6. Put the words in order",2,[
+T("checked / got / by / my Dad / my homework / I",/^i got my homework checked by my dad$/,"I got my homework checked by my Dad.","get + object + past participle."),
+T("going to / her / She’s / cut / tomorrow / hair / have",/^(she is going to have her hair cut tomorrow|tomorrow she is going to have her hair cut)$/,"She’s going to have her hair cut tomorrow.","have + object + past participle."),
+T("you / a tattoo / ever / Have / had / done ?",/^have you ever had a tattoo done$/,"Have you ever had a tattoo done?","Present perfect of “have something done”."),
+T("We / our house / had / painted / last summer",/^(we had our house painted last summer|last summer we had our house painted)$/,"We had our house painted last summer.","Someone else did the painting for us."),
+T("did / your bike / Where / get / you / fixed ?",/^where did you get your bike fixed$/,"Where did you get your bike fixed?","Question word + did + subject + get + object + participle.")]],
+["7. Future or present perfect passive",2,[
+T("Julie: Oh no! … (the head teacher / tell). Write the whole question.",/^has the head teacher been told$/,"Has the head teacher been told?","has + subject + been + past participle."),
+T("Colin: And the police … photos of the burglars. (give)",/^(have been|will be) given$/,"have been given","have been + past participle."),
+T("Julie: … yet? (the burglars / catch). Write the whole question.",/^have the burglars been caught( yet)?$/,"Have the burglars been caught yet?","“Yet” goes with the present perfect."),
+T("Colin: I’m sure they … soon, (find)",/^will be found$/,"will be found","will be + past participle."),
+T("and all the stolen property … . (return)",/^will be returned$/,"will be returned","Future passive.")]],
+["8. Rewrite in the passive (add “by” only if needed)",2,[
+T("They won’t allow you to get off the bus here.",/^you will not be allowed to get off the bus here$/,"You won’t be allowed to get off the bus here.","“They” is not important, so there is no “by”."),
+T("Millions of people will watch this show.",/^this show will be watched by millions of people$/,"This show will be watched by millions of people.","The agent is important information."),
+T("Someone will give you instructions when you arrive.",/^(you will be given instructions|instructions will be given to you) when you arrive$/,"You will be given instructions when you arrive.","“Someone” is unknown, so there is no “by”."),
+T("Daniel has already paid the restaurant bill.",/^the restaurant bill has (already been paid|been paid already|been already paid) by daniel$/,"The restaurant bill has already been paid by Daniel.","Keep “by Daniel”: it says who paid."),
+T("They haven’t arranged a date for the party yet.",/^(a date for the party has not been arranged|a date has not been arranged for the party|no date (for the party )?has been arranged( for the party)?) yet$/,"A date for the party hasn’t been arranged yet.","Present perfect passive: has not been + participle.")]],
+["9. Unscramble the sequencing words",1,[
+["TERFA HATT","after that"],["STRIF","first"],["NETH","then"],["ETNX","next"],["LINFALY","finally"]].map(([a,m])=>T(a,new RegExp('^'+m+'$'),m,"A word or phrase that shows the order of events."))],
+["10. Complete the process (use each word once)",1,[
+U("First, the milk is poured into a container and left in a warm place. …, when the milk has gone hard, it is collected in a cloth.",[0,2,3]),
+U("…, some salt is added",[2,3,1]),
+U("and …, it is put into another container.",[2,1,3]),
+U("…, a few months later, it becomes cheese.",[1,2,3]),
+U("…, the cheese is removed, washed and eaten!",4)]]];
+const $=id=>document.getElementById(id), Q=S.flatMap(s=>s[2].map(q=>Object.assign(q,{p2:s[1],s:s[0]}))), ans=Q.map(()=>'');
+const norm=v=>v.toLowerCase().replace(/[’‘`]/g,"'").replace(/won't/g,'will not').replace(/can't/g,'cannot').replace(/n't\b/g,' not').replace(/'d (not )?(?=been|better|had|known|got|lost|found|won|seen|forgotten|broken|eaten|left|done|made|told|fallen|given|taken|\w+ed\b)/g,' had $1').replace(/'d\b/g,' would').replace(/'s been/g,' has been').replace(/'s\b/g,' is').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+let end,timer,done=false,armed=false,n=0;
+$('test').innerHTML=S.map(s=>`<section><h2>${s[0]}</h2><small>${s[1]} point${s[1]>1?'s':''} each</small>${s[2].map((q,k)=>{const i=n++;return `<div class="q" id="q${i}"><div>${k+1}. ${q.a}</div>${q.d?`<select data-i="${i}" aria-label="Answer ${i+1}" style="font:inherit;max-width:100%;width:100%;padding:6px"><option value="">Choose…</option>${q.o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`:q.t=='c'?q.o.map((o,j)=>`<button type="button" data-i="${i}" data-j="${j}" aria-pressed="false">${o}</button> `).join(''):`<input class="wide" data-i="${i}" aria-label="Answer ${i+1}" placeholder="Type your answer" spellcheck="false" autocapitalize="off">`}</div>`}).join('')}</section>`).join('')+'<button class="main" id="send" type="button">Submit test</button>';
+const blanks=()=>ans.filter(a=>String(a).trim()==='').length;
+function update(){armed=false;$('send').textContent='Submit test';$('count').textContent=`${Q.length-blanks()} of ${Q.length} answered`}
+function tick(){const l=Math.max(0,Math.ceil((end-Date.now())/1000));$('time').textContent=`${String(l/60|0).padStart(2,'0')}:${String(l%60).padStart(2,'0')}`;if(!l)submit()}
+$('go').onclick=()=>{$('start').hidden=true;$('test').hidden=false;end=Date.now()+18e5;update();timer=setInterval(tick,500)};
+$('test').onsubmit=e=>e.preventDefault();
+$('test').oninput=e=>{if(e.target.dataset.i){ans[e.target.dataset.i]=e.target.tagName=='SELECT'&&e.target.value!==''?+e.target.value:e.target.value;update()}};
+$('test').onclick=e=>{const b=e.target;if(b.id=='send'){if(blanks()&&!armed){armed=true;b.textContent=`${blanks()} unanswered. Press again to submit`}else submit();return}
+if(b.dataset.j&&!done){ans[b.dataset.i]=+b.dataset.j;b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});update()}};
+function submit(){if(done)return;done=true;clearInterval(timer);
+const used=Math.min(1800,Math.round((Date.now()-end+18e5)/1000)),score={};let total=0;
+Q.forEach((q,i)=>{const a=ans[i],ok=!(q.u&&Q.some((x,j)=>j<i&&x.u&&ans[j]===a))&&(q.t=='c'?[].concat(q.k).includes(a):q.re.test(norm(q.z?a.replace(/,/g,' zz '):a))),pts=ok?q.p2:0;total+=pts;score[q.s]=score[q.s]||[0,0];score[q.s][0]+=pts;score[q.s][1]+=q.p2;
+const model=q.t=='c'?[].concat(q.k).map(j=>q.o[j]).join(' / '):q.m, head=ok?(q.p?`Form accepted, +${pts}. Teacher: check the meaning and spelling.`:`Correct, +${pts}`):String(a).trim()===''?'Not answered, 0':q.p?'Form not recognised, 0. Ask your teacher to check.':'Incorrect, 0';
+$('q'+i).insertAdjacentHTML('beforeend',`<div class="fb ${ok?(q.p?'mid':'ok'):'no'}"><b>${head}</b>${q.p?'Example':'Answer'}: ${model}<br>${q.e}</div>`)});
+document.querySelectorAll('#test button,#test input,#test select').forEach(x=>x.disabled=true);$('send').hidden=true;
+const r=$('report');r.hidden=false;r.innerHTML=`<h1></h1><p style="font-size:2rem;margin:0"><b>${total} / 80</b> (${Math.round(total/.8)}%)</p><p>Time used: ${used/60|0} min ${used%60} s. Unanswered: ${blanks()}.</p>${Object.entries(score).map(([k,v])=>`<div>${k}: ${v[0]}/${v[1]}<div class="bar"><i style="width:${v[0]/v[1]*100}%"></i></div></div>`).join('')}<p>Explanations are under each question below.</p><button class="main" onclick="location.reload()">Try again</button>`;
+r.querySelector('h1').textContent=[$('name').value||'Your',$('name').value?$('cls').value:''].filter(Boolean).join(', ')+(($('name').value)?': results':' results');
+$('count').textContent=`Score ${total} / 80`;r.scrollIntoView();r.focus({preventScroll:true})}
+</script>
+</body>
+</html>
